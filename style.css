@@ -1,0 +1,415 @@
+/* ═══════════════════════════════════════════
+   Nature Photography Portfolio
+   style.css
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:         #0d0d0b;
+  --bg-2:       #141410;
+  --text:       #e8e4dc;
+  --text-muted: #a09a8e;
+  --accent:     #b5916a;
+  --accent-lt:  #c4a882;
+  --border:     rgba(255, 255, 255, 0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ── Navigation ─────────────────────────────── */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(13, 13, 11, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* ── Hero ────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem 3rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(13,13,11,0.97) 20%, rgba(13,13,11,0.3) 60%, transparent 100%),
+    linear-gradient(135deg, #1a2a3a 0%, #2d1f3a 30%, #3d2a1a 60%, #1a3020 100%);
+  z-index: 0;
+}
+
+/* If you want a hero background photo, add it in index.html as:
+   <img class="hero-img" src="images/hero.jpg" alt="" />
+   and uncomment this:
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.45;
+}
+*/
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  animation: fadeUp 0.9s ease both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2.5rem;
+  height: 0.5px;
+  background: var(--accent);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent-lt);
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  line-height: 1.8;
+  max-width: 380px;
+}
+
+.hero-cta {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 0.5px solid rgba(255, 255, 255, 0.25);
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.hero-cta:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+.scroll-line {
+  width: 3rem;
+  height: 0.5px;
+  background: var(--text-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--text);
+  animation: scan 2s ease-in-out infinite;
+}
+
+@keyframes scan { to { left: 100%; } }
+
+/* ── Sections ────────────────────────────────── */
+
+.section {
+  padding: 6rem 3rem;
+}
+
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* ── Category Filter ─────────────────────────── */
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.cat-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem;
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.cat-btn.active,
+.cat-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Masonry Gallery ─────────────────────────── */
+
+.masonry {
+  columns: 3;
+  column-gap: 0.75rem;
+}
+
+.photo-card {
+  break-inside: avoid;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1a1a16;
+  transition: transform 0.3s ease;
+}
+
+.photo-card:nth-child(3n+1) { border-radius: 2px 16px 2px 2px; }
+.photo-card:nth-child(3n+2) { border-radius: 2px; }
+.photo-card:nth-child(3n+3) { border-radius: 16px 2px 16px 2px; }
+
+.photo-card:hover { transform: scale(1.01); }
+
+/* If images are missing, show a placeholder box */
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  background: #1e1e18;
+  transition: transform 0.5s ease;
+}
+
+.photo-card:hover img { transform: scale(1.04); }
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,11,0.9) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.2rem;
+}
+
+.photo-card:hover .photo-overlay { opacity: 1; }
+
+.photo-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.photo-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  letter-spacing: 0.08em;
+}
+
+/* Hidden cards (filtered out) */
+.photo-card.hidden {
+  display: none;
+}
+
+/* ── About ───────────────────────────────────── */
+
+.about-section {
+  border-top: 0.5px solid var(--border);
+}
+
+.about-simple {
+  max-width: 560px;
+}
+
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.about-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 0.9rem;
+}
+
+/* ── Footer ──────────────────────────────────── */
+
+footer {
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid var(--border);
+  font-size: 0.72rem;
+  color: #555048;
+}
+
+/* ── Animations ──────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ──────────────────────────────── */
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+
+  .hero { padding: 2.5rem 1.5rem; min-height: 80vh; }
+  .hero-scroll { right: 1.5rem; }
+
+  .section { padding: 4rem 1.5rem; }
+
+  .masonry { columns: 2; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-portrait { max-width: 300px; }
+  .contact-section { padding: 4rem 1.5rem; }
+  footer { padding: 1.5rem; }
+}
+
+@media (max-width: 550px) {
+  .masonry { columns: 1; }
+}

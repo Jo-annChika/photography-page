@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name · Photos</title>
+  <meta name="description" content="A little collection of photos I've taken when something looked too good not to capture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Your Name</div>
+    <ul class="nav-links">
+      <li><a href="#photos">Photos</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Beautiful moments<br>I <em>captured</em></h1>
+      <p class="hero-sub">I enjoy taking pictures — here are some of my favourites.</p>
+      <a href="#photos" class="hero-cta">See the photos</a>
+    </div>
+  </section>
+
+  <section class="section" id="photos">
+
+    <div class="categories" role="group" aria-label="Filter photos">
+      <button class="cat-btn active" data-filter="all">All</button>
+      <button class="cat-btn" data-filter="sunset">Sunsets</button>
+      <button class="cat-btn" data-filter="winter">Winter</button>
+      <button class="cat-btn" data-filter="sky">Sky</button>
+      <button class="cat-btn" data-filter="moments">Moments</button>
+    </div>
+
+    <div class="masonry" id="gallery-grid">
+
+      <div class="photo-card" data-category="sunset">
+        <img src="lake-sunset.jpg" alt="Sunset reflected on a calm lake" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Still Water</div></div>
+      </div>
+
+      <div class="photo-card" data-category="winter">
+        <img src="blue-winter-lights.jpg" alt="Snow-covered trees lit up blue at night" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Blue Night</div></div>
+      </div>
+
+      <div class="photo-card" data-category="moments">
+        <img src="fountain-moment.jpg" alt="Person in red dress standing by a fountain surrounded by tropical trees" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">By the Fountain</div></div>
+      </div>
+
+      <div class="photo-card" data-category="sunset">
+        <img src="crane-sunset.jpg" alt="Red construction crane against a golden evening sky" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Golden Hour</div></div>
+      </div>
+
+      <div class="photo-card" data-category="moments">
+        <img src="tallinn-seagull.jpg" alt="Seagull on a rooftop in Tallinn old town" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Tallinn Local</div></div>
+      </div>
+
+      <div class="photo-card" data-category="sunset">
+        <img src="pink-sunset.jpg" alt="Pink and orange sunset sky through spring trees" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Pink Evening</div></div>
+      </div>
+
+      <div class="photo-card" data-category="winter">
+        <img src="snowy-trees.jpg" alt="Snow-covered trees on a bright winter day" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Heavy Branches</div></div>
+      </div>
+
+      <div class="photo-card" data-category="sky">
+        <img src="lake-sun.jpg" alt="Sun rays over a lake with a sculpture silhouette" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Through the Clouds</div></div>
+      </div>
+
+      <div class="photo-card" data-category="sky">
+        <img src="blue-dusk.jpg" alt="Deep blue dusk sky over trees and rooftops" loading="lazy" />
+        <div class="photo-overlay"><div class="photo-label">Blue Dusk</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="about-simple">
+      <h2 class="about-title">About these photos</h2>
+      <p class="about-body">I enjoy taking pictures — skies, winter days, moments worth remembering. This is just a small collection of ones I particularly liked.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Your Name</span>
+    <span>&copy; <span id="year"></span></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
